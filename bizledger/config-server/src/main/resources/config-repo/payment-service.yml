@@ -1,0 +1,43 @@
+spring:
+    datasource:
+        url: jdbc:postgresql://localhost:5432/payment_db
+        username: ${POSTGRES_USER:bizledger}
+        password: ${POSTGRES_PASSWORD:}
+        hikari:
+            connection-timeout: 30000
+            maximum-pool-size: 10
+            pool-name: PaymentHikariPool
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        show-sql: false
+    flyway:
+        enabled: true
+        locations: classpath:migration/payment
+        baseline-on-migrate: true
+    kafka:
+        bootstrap-servers: localhost:9092
+        listener:
+            ack-mode: record
+        consumer:
+            group-id: payment-group
+            auto-offset-reset: earliest
+            key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        producer:
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+bizledger:
+    messaging:
+        recovery:
+            enabled: ${BIZLEDGER_KAFKA_RECOVERY_ENABLED:true}
+            source-topics: [order.events]
+            dead-letter-topic-prefix: bizledger.payment-service.dlt.
+            partitions: 3
+            replication-factor: 1
+            retention-ms: 2592000000
+            max-retries: 4
+            initial-backoff-ms: 1000
+            max-backoff-ms: 30000
+            backoff-multiplier: 2.0

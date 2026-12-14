@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="notification-service/notification-service.csproj" />
+  <Project Path="notification-service.tests/notification-service.tests.csproj" />
+</Solution>

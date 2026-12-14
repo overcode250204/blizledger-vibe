@@ -1,0 +1,24 @@
+spring:
+    data:
+        mongodb:
+            uri: ${BIZLEDGER_MONGO_URI:mongodb://localhost:27017/audit_db}
+            auto-index-creation: true
+    kafka:
+        bootstrap-servers: localhost:29092
+        consumer:
+            group-id: audit-group
+            auto-offset-reset: earliest
+            key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        producer:
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+
+    # Elasticsearch — dual-write store for fast audit log search
+    elasticsearch:
+        uris: http://localhost:9200
+        username: ${ELASTICSEARCH_USERNAME:elastic}
+        password: ${ELASTICSEARCH_PASSWORD:}
+        connection-timeout: 5s
+        socket-timeout: 30s

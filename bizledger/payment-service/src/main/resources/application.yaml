@@ -1,0 +1,45 @@
+server:
+    port: 8085
+
+payment:
+    sandbox:
+        enabled: false
+        webhook-secret: ${PAYMENT_SANDBOX_WEBHOOK_SECRET:}
+
+spring:
+    application:
+        name: payment-service
+    kafka:
+        listener:
+            ack-mode: record
+    flyway:
+        enabled: true
+        locations: classpath:migration/payment
+        baseline-on-migrate: true
+    config:
+        import: "optional:configserver:http://localhost:8888"
+    cloud:
+        config:
+            fail-fast: false
+
+
+swagger:
+    title: "Payment Service"
+    version: "1.0"
+    description: "Payment Endpoints"
+    package: paymentservice
+    gateway-url: http://localhost:8080
+
+bizledger:
+    messaging:
+        recovery:
+            enabled: ${BIZLEDGER_KAFKA_RECOVERY_ENABLED:true}
+            source-topics: [order.events]
+            dead-letter-topic-prefix: bizledger.payment-service.dlt.
+            partitions: 3
+            replication-factor: 1
+            retention-ms: 2592000000
+            max-retries: 4
+            initial-backoff-ms: 1000
+            max-backoff-ms: 30000
+            backoff-multiplier: 2.0

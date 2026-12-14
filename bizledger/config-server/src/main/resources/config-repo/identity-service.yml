@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────────
+# BizLedger — Identity Service Configuration
+# Managed by Config Server (config-server:8888)
+# ─────────────────────────────────────────────────────────────────────────
+
+server:
+    port: 8081
+
+spring:
+    kafka:
+        bootstrap-servers: localhost:29092
+        producer:
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    datasource:
+        url: jdbc:postgresql://localhost:5432/identity_db
+        username: bizledger
+        password: ${POSTGRES_PASSWORD:}
+        hikari:
+            connection-timeout: 30000
+            maximum-pool-size: 10
+            minimum-idle: 2
+            pool-name: IdentityHikariPool
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: false
+        properties:
+            hibernate:
+                format_sql: true
+                use_sql_comments: true
+                dialect: org.hibernate.dialect.PostgreSQLDialect
+                ddl-auto: validate
+            show-sql: true
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+    flyway:
+        enabled: true
+        locations: classpath:migration/identity
+        baseline-on-migrate: true
+
+bizledger:
+    messaging:
+        compliance:
+            partitions: ${BIZLEDGER_COMPLIANCE_TOPIC_PARTITIONS:3}
+            replication-factor: ${BIZLEDGER_COMPLIANCE_TOPIC_REPLICATION_FACTOR:1}
+            retention-ms: ${BIZLEDGER_COMPLIANCE_TOPIC_RETENTION_MS:604800000}
+    jwt:
+        active-kid: ${BIZLEDGER_JWT_ACTIVE_KID:}
+        private-key-pkcs8-base64: ${BIZLEDGER_JWT_PRIVATE_KEY_PKCS8_BASE64:}
+        public-keys-json: ${BIZLEDGER_JWT_PUBLIC_KEYS_JSON:}
+        issuer: bizledger
+        access-token-expiration-minutes: 60
+        refresh-token-expiration-days: 7
+
+    gateway:
+        shared-secret: ${BIZLEDGER_GATEWAY_SHARED_SECRET:}
+    api-keys:
+        pepper: ${BIZLEDGER_API_KEY_PEPPER:}
+        default-expiration-days: ${BIZLEDGER_API_KEY_DEFAULT_EXPIRATION_DAYS:90}
+    mfa:
+        encryption-key: ${BIZLEDGER_MFA_ENCRYPTION_KEY:}
+        challenge-ttl-seconds: ${BIZLEDGER_MFA_CHALLENGE_TTL_SECONDS:300}
+        failed-attempt-limit: ${BIZLEDGER_MFA_FAILED_ATTEMPT_LIMIT:5}
+        lock-duration-minutes: ${BIZLEDGER_MFA_LOCK_DURATION_MINUTES:15}
+    auth:
+        refresh-cookie-secure: ${BIZLEDGER_AUTH_REFRESH_COOKIE_SECURE:true}
+        refresh-cookie-path: ${BIZLEDGER_AUTH_REFRESH_COOKIE_PATH:/identity-service/api/v1/auth}

@@ -1,0 +1,78 @@
+server:
+    port: 8081
+spring:
+    data:
+        redis:
+            host: ${BIZLEDGER_REDIS_HOST:localhost}
+            port: ${BIZLEDGER_REDIS_PORT:6379}
+            password: ${BIZLEDGER_REDIS_PASSWORD:}
+    config:
+        import: optional:configserver:http://localhost:8888
+    application:
+        name: identity-service
+    flyway:
+        baseline-on-migrate: true
+        enabled: true
+        locations: classpath:migration
+    cloud:
+        config:
+            fail-fast: true
+
+bizledger:
+    messaging:
+        compliance:
+            partitions: ${BIZLEDGER_COMPLIANCE_TOPIC_PARTITIONS:3}
+            replication-factor: ${BIZLEDGER_COMPLIANCE_TOPIC_REPLICATION_FACTOR:1}
+            retention-ms: ${BIZLEDGER_COMPLIANCE_TOPIC_RETENTION_MS:604800000}
+    gateway:
+        shared-secret: ${BIZLEDGER_GATEWAY_SHARED_SECRET:}
+    jwt:
+        active-kid: ${BIZLEDGER_JWT_ACTIVE_KID:}
+        private-key-pkcs8-base64: ${BIZLEDGER_JWT_PRIVATE_KEY_PKCS8_BASE64:}
+        public-keys-json: ${BIZLEDGER_JWT_PUBLIC_KEYS_JSON:}
+        issuer: ${BIZLEDGER_JWT_ISSUER:bizledger}
+        access-token-expiration-minutes: ${BIZLEDGER_JWT_ACCESS_TOKEN_EXPIRATION_MINUTES:60}
+        refresh-token-expiration-days: ${BIZLEDGER_JWT_REFRESH_TOKEN_EXPIRATION_DAYS:7}
+    auth:
+        refresh-cookie-secure: ${BIZLEDGER_AUTH_REFRESH_COOKIE_SECURE:true}
+        refresh-cookie-path: ${BIZLEDGER_AUTH_REFRESH_COOKIE_PATH:/identity-service/api/v1/auth}
+    seed:
+        enabled: ${BIZLEDGER_SEED_ENABLED:false}
+        owner-password: ${BIZLEDGER_SEED_OWNER_PASSWORD:}
+    api-keys:
+        pepper: ${BIZLEDGER_API_KEY_PEPPER:}
+        default-expiration-days: ${BIZLEDGER_API_KEY_DEFAULT_EXPIRATION_DAYS:90}
+    mfa:
+        encryption-key: ${BIZLEDGER_MFA_ENCRYPTION_KEY:}
+        challenge-ttl-seconds: ${BIZLEDGER_MFA_CHALLENGE_TTL_SECONDS:300}
+        failed-attempt-limit: ${BIZLEDGER_MFA_FAILED_ATTEMPT_LIMIT:5}
+        lock-duration-minutes: ${BIZLEDGER_MFA_LOCK_DURATION_MINUTES:15}
+    sso:
+        state-cookie-secure: ${BIZLEDGER_SSO_STATE_COOKIE_SECURE:true}
+        providers:
+            sso-google:
+                enabled: ${BIZLEDGER_SSO_GOOGLE_ENABLED:false}
+                issuer: https://accounts.google.com
+                audience: ${BIZLEDGER_SSO_GOOGLE_CLIENT_ID:}
+                jwks-uri: https://www.googleapis.com/oauth2/v3/certs
+                authorization-uri: ${BIZLEDGER_SSO_GOOGLE_AUTHORIZATION_URI:https://accounts.google.com/o/oauth2/v2/auth}
+                token-uri: ${BIZLEDGER_SSO_GOOGLE_TOKEN_URI:https://oauth2.googleapis.com/token}
+                client-secret: ${BIZLEDGER_SSO_GOOGLE_CLIENT_SECRET:}
+                redirect-uri: ${BIZLEDGER_SSO_GOOGLE_REDIRECT_URI:http://localhost:5173/login}
+            sso-okta:
+                enabled: ${BIZLEDGER_SSO_OKTA_ENABLED:false}
+                issuer: ${BIZLEDGER_SSO_OKTA_ISSUER:}
+                audience: ${BIZLEDGER_SSO_OKTA_CLIENT_ID:}
+                jwks-uri: ${BIZLEDGER_SSO_OKTA_JWKS_URI:}
+                authorization-uri: ${BIZLEDGER_SSO_OKTA_AUTHORIZATION_URI:}
+                token-uri: ${BIZLEDGER_SSO_OKTA_TOKEN_URI:}
+                client-secret: ${BIZLEDGER_SSO_OKTA_CLIENT_SECRET:}
+                redirect-uri: ${BIZLEDGER_SSO_OKTA_REDIRECT_URI:http://localhost:5173/login}
+#debug: true
+
+swagger:
+    title: "Identity Service"
+    version: "1.0"
+    description: "Identity Endpoints"
+    package: identityservice
+    gateway-url: http://localhost:8080

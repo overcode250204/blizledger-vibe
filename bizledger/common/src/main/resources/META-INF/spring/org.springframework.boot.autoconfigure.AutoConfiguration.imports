@@ -1,0 +1,3 @@
+com.overcode250204.common.autoconfigure.BizLedgerCommonAutoConfiguration
+com.overcode250204.common.autoconfigure.JpaInboxAutoConfiguration
+com.overcode250204.common.autoconfigure.KafkaRecoveryAutoConfiguration

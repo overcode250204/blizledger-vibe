@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────────────
+# BizLedger — API Gateway Service Configuration
+# Managed by Config Server (config-server:8888)
+# ─────────────────────────────────────────────────────────────────────────
+
+server:
+    port: 8080
+
+spring:
+    application:
+        name: api-gateway-service
+
+    data:
+        redis:
+            host: ${BIZLEDGER_REDIS_HOST:localhost}
+            port: ${BIZLEDGER_REDIS_PORT:6379}
+            password: ${BIZLEDGER_REDIS_PASSWORD:}
+
+    config:
+        import: optional:configserver:http://localhost:8888
+
+jwt:
+    public-keys-json: ${BIZLEDGER_JWT_PUBLIC_KEYS_JSON:}
+    issuer: ${BIZLEDGER_JWT_ISSUER:bizledger}
+
+bizledger:
+    gateway:
+        shared-secret: ${BIZLEDGER_GATEWAY_SHARED_SECRET:}
+        api-key-validation-url: ${BIZLEDGER_IDENTITY_API_KEY_VALIDATION_URL:http://localhost:8081/internal/auth/api-keys/validate}
+cors:
+    url: http://localhost:5173

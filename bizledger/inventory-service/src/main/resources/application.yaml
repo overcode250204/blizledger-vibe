@@ -1,0 +1,37 @@
+server:
+    port: 8083
+spring:
+    application:
+        name: inventory-service
+    kafka:
+        listener:
+            ack-mode: record
+    config:
+        import: "optional:configserver:http://localhost:8888"
+    cloud:
+        config:
+            fail-fast: false
+swagger:
+    title: "Inventory Service"
+    version: "1.0"
+    description: "Inventory Endpoints"
+    package: inventoryservice
+    gateway-url: http://localhost:8080
+
+inventory:
+    saga:
+        reservation-ttl-seconds: ${INVENTORY_SAGA_RESERVATION_TTL_SECONDS:1800}
+
+bizledger:
+    messaging:
+        recovery:
+            enabled: ${BIZLEDGER_KAFKA_RECOVERY_ENABLED:true}
+            source-topics: [order.events]
+            dead-letter-topic-prefix: bizledger.inventory-service.dlt.
+            partitions: 3
+            replication-factor: 1
+            retention-ms: 2592000000
+            max-retries: 4
+            initial-backoff-ms: 1000
+            max-backoff-ms: 30000
+            backoff-multiplier: 2.0

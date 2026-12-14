@@ -1,0 +1,3 @@
+ALTER TABLE outbox_event
+    ADD COLUMN next_attempt_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    ADD COLUMN last_error VARCHAR(1000);

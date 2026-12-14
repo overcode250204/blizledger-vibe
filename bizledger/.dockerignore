@@ -1,0 +1,15 @@
+.git
+**/.git
+**/.env
+**/.env.*
+**/target
+**/bin
+**/obj
+**/node_modules
+**/.idea
+**/.vscode
+**/TestResults
+**/coverage
+docs
+infra*
+notification-service

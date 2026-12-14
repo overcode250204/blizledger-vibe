@@ -1,0 +1,20 @@
+# Docker-profile override — replaces localhost URIs with Docker service names
+spring:
+  data:
+    redis:
+      host: ${BIZLEDGER_REDIS_HOST:bizledger-redis}
+      port: ${BIZLEDGER_REDIS_PORT:6379}
+      password: ${BIZLEDGER_REDIS_PASSWORD:}
+  datasource:
+    url: jdbc:postgresql://bizledger-postgres:5432/identity_db
+    username: ${POSTGRES_USER:bizledger}
+    password: ${POSTGRES_PASSWORD:}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://bizledger-service-registry:8761/eureka/
+bizledger:
+  auth:
+    refresh-cookie-secure: ${BIZLEDGER_AUTH_REFRESH_COOKIE_SECURE:true}
+    refresh-cookie-path: ${BIZLEDGER_AUTH_REFRESH_COOKIE_PATH:/identity-service/api/v1/auth}

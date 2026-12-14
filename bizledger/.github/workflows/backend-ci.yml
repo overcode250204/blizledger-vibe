@@ -1,0 +1,107 @@
+name: Backend and notification quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Test and install shared common module
+        run: mvn -B -ntp install
+        working-directory: common
+
+      - name: Test API Gateway
+        run: mvn -B -ntp -Dspring.cloud.bus.enabled=false -Deureka.client.enabled=false test
+        working-directory: api-gateway-service
+
+      - name: Test Identity
+        run: mvn -B -ntp test
+        working-directory: identity-service
+
+      - name: Test Catalog
+        run: mvn -B -ntp test
+        working-directory: catalog-service
+
+      - name: Test Inventory
+        run: mvn -B -ntp test
+        working-directory: inventory-service
+
+      - name: Test Orders
+        run: mvn -B -ntp test
+        working-directory: order-service
+
+      - name: Test Payments
+        run: mvn -B -ntp test
+        working-directory: payment-service
+
+      - name: Test Audit
+        run: mvn -B -ntp test
+        working-directory: audit-service
+
+      - name: Test Reporting
+        run: mvn -B -ntp test
+        working-directory: reporting-service
+
+      - name: Test Config Server
+        run: mvn -B -ntp test
+        working-directory: config-server
+
+      - name: Test Service Registry
+        run: mvn -B -ntp test
+        working-directory: service-registry
+
+      - name: Package all Java modules
+        run: |
+          for module in api-gateway-service identity-service catalog-service inventory-service order-service payment-service audit-service reporting-service config-server service-registry; do
+            mvn -B -ntp -DskipTests package -f "$module/pom.xml"
+          done
+
+  notification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build notification service
+        run: dotnet build notification-service/notification-service/notification-service.csproj --nologo --verbosity minimal --warnaserror
+
+      - name: Verify notification service formatting
+        run: dotnet format whitespace notification-service/notification-service/notification-service.csproj --verify-no-changes --no-restore --verbosity quiet
+
+      - name: Verify notification test formatting
+        run: dotnet format whitespace notification-service/notification-service.tests/notification-service.tests.csproj --verify-no-changes --no-restore --verbosity quiet
+
+      - name: Test notification service
+        run: dotnet test notification-service/notification-service.tests/notification-service.tests.csproj --nologo --verbosity minimal --warnaserror

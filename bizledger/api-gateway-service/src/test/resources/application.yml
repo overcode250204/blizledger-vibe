@@ -1,0 +1,9 @@
+spring:
+  config:
+    import: ""
+  cloud:
+    config:
+      enabled: false
+jwt:
+  issuer: bizledger
+  public-keys-json: '{"gateway-test-only":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuxIDGuzXr5wULUPy18vLxzG/YhfhhUGO+bZzk8HJQmOE1TcJHAB3fEKhCDid31coP8KJil0SvFnAReqcH2UW93iH1Ylfo778qjeCxv4/MK+q8wwDaW5KfV0Ib9lk8fA+at406G726sosWW8I9EbSIIeWYu8lSNT52dCsgU6bWX2oD5EPw+BqfQ8fablGRC/AHlExAg9mtYMO5838xSKgxiKPCC7ZGm+u1+VXexz0z+kobMdW67LgAFKtY51diLjf4powAVcmTrSgWBhG/tMCrhNRVx3dCkbiI/cydNHpN0dmPrffP+HDGv7EfuR04fRuHXWhU/GOgwM8kcbiLf7m/QIDAQAB"}'

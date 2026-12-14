@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package bizledger.catalog.v1;
+
+option java_multiple_files = true;
+option java_package = "com.overcode250204.common.grpc";
+option java_outer_classname = "ProductServiceContract";
+
+service ProductGrpcService {
+  rpc GetProductInfo(ProductRequest) returns (ProductResponse);
+}
+
+message ProductRequest {
+  string tenant_id = 1;
+  string product_id = 2;
+}
+
+message ProductResponse {
+  string product_id = 1;
+  string sku = 2;
+  string name = 3;
+  double price = 4;
+  bool active = 5;
+}

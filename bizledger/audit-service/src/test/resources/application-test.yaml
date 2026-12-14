@@ -1,0 +1,19 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+    bus:
+      enabled: false
+    discovery:
+      enabled: false
+    stream:
+      enabled: false
+  kafka:
+    listener:
+      auto-startup: false
+  task:
+    scheduling:
+      enabled: false
+eureka:
+  client:
+    enabled: false

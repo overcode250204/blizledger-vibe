@@ -1,0 +1,35 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+      fail-fast: false
+      import-check:
+        enabled: false
+    bus:
+      enabled: false
+    discovery:
+      enabled: false
+    stream:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:catalog-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  kafka:
+    listener:
+      auto-startup: false
+  task:
+    scheduling:
+      enabled: false
+eureka:
+  client:
+    enabled: false
+grpc:
+  server:
+    port: 0

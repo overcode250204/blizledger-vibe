@@ -1,0 +1,33 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+    bus:
+      enabled: false
+    discovery:
+      enabled: false
+    stream:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:payment-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  kafka:
+    listener:
+      auto-startup: false
+  task:
+    scheduling:
+      enabled: false
+eureka:
+  client:
+    enabled: false
+payment:
+  sandbox:
+    enabled: true
+    webhook-secret: "test-only-sandbox-webhook-secret-32-bytes-minimum"
